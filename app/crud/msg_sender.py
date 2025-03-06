@@ -48,7 +48,10 @@ def send_sms_message(db: Session, payload: dict):
         is_deleted=False
     ).first()
 
-    if not template_record:
+
+    if not template_record:        
+        print(template.get("name"))
+        print(template.get("language", {}).get("code"))
         return {"status": "error", "detail": "Template not found for provided config, name, and language"}
 
     # Validate payload parameters against stored template
