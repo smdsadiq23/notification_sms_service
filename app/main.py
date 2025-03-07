@@ -16,5 +16,5 @@ app.include_router(msg_sender_router)
 
 
 # Start App and Test API
-# uvicorn app.main:app --port 8005 --reload
-# http://127.0.0.1:8005/docs
+# uvicorn app.main:app --port 8003 --reload
+# http://127.0.0.1:8003/docs
