@@ -17,11 +17,6 @@ def create_default_msg_template(db: Session, template: DefaultMsgTemplateCreate)
     return db_template
 
 # Get a template by ID
-from sqlalchemy.orm import Session
-from uuid import UUID
-from app.models.default_msg_templates import DefaultMsgTemplate
-from app.models.default_config import DefaultConfig
-
 def get_default_msg_template_by_id(db: Session, template_id: UUID):
     # Query to fetch template data along with account_sid and from_number
     db_default_msg_template = (
