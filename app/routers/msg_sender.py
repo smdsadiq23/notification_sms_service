@@ -7,7 +7,7 @@ from app.crud.msg_sender import send_sms_message
 router = APIRouter(prefix="/msg_sender", tags=["msg_sender"])
 
 @router.post("/")
-def send_Sms(payload: SmsMessage, db: Session = Depends(get_db)):
+def send_sms(payload: SmsMessage, db: Session = Depends(get_db)):
     result = send_sms_message(db, payload.model_dump())
     
     if isinstance(result, dict) and result.get("status") == "error":

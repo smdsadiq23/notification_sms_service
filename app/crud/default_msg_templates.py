@@ -139,7 +139,7 @@ def validate_payload_with_template(db: Session, template_id: UUID, payload_param
     """
     Validates the SMS payload parameters against the expected template_json structure.
 
-    - Ensures all keys in `payload_parameters` exist in `template_json`.
+    - Ensures all keys in payload_parameters exist in template_json.
     - Ensures no extra or missing keys.
     - Ensures all keys are numeric and values are strings.
     - Returns content_sid if validation is successful.
