@@ -10,7 +10,7 @@ from app.crud.default_config import decrypt_auth_token as default_decrypt_token
 from app.crud.client_msg_templates import validate_payload_with_template as client_validate_template
 from app.crud.default_msg_templates import validate_payload_with_template as default_validate_template
 
-def sanitize_mobile_number(phone: str) -> str:
+def sanitize_mobile_number_sms(phone: str) -> str:
     """Cleans the phone number by removing spaces and non-numeric characters except '+'. 
     Ensures the number starts with '+' and removes leading zeros after '+'.
     """
@@ -78,7 +78,7 @@ def send_sms_message(db: Session, payload: dict):
     twilio_from_number = config.from_number
 
     for channel_identifier in channel_identifiers:
-        sanitized_to = sanitize_mobile_number(channel_identifier)
+        sanitized_to = sanitize_mobile_number_sms(channel_identifier)
         if not sanitized_to:
             results.append({"channel_identifier": channel_identifier, "status": "error", "detail": "Invalid phone number format"})
             continue
