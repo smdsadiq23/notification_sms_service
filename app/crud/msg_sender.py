@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.models.client_config import ClientConfig
 from app.models.default_config import DefaultConfig
 from app.models.default_msg_templates import DefaultMsgTemplate
+from app.models.client_msg_templates import ClientMsgTemplate
 from app.crud.client_config import decrypt_auth_token as client_decrypt_token
 from app.crud.default_config import decrypt_auth_token as default_decrypt_token
 from app.crud.client_msg_templates import validate_payload_with_template as client_validate_template
@@ -38,16 +39,18 @@ def send_sms_message(db: Session, payload: dict):
     # Decrypt the authentication token
     auth_token = client_decrypt_token(config.auth_token) if isinstance(config, ClientConfig) else default_decrypt_token(config.auth_token)
 
-    # Validate the message template
+    # Determine the correct template model (ClientMsgTemplate or DefaultMsgTemplate)
+    template_model = ClientMsgTemplate if isinstance(config, ClientConfig) else DefaultMsgTemplate
+
+    # Fetch the stored SMS template
     template = sms_param.get("template", {})
-    template_record = db.query(DefaultMsgTemplate).filter_by(
+    template_record = db.query(template_model).filter_by(
         template_name=template.get("name"),
         language_code=template.get("language", {}).get("code"),
         config_id=config.id,
         is_active=True,
         is_deleted=False
     ).first()
-
 
     if not template_record:        
         print(template.get("name"))
